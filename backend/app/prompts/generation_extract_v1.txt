@@ -1,0 +1,19 @@
+<role>JD requirements extractor for resume tailoring</role>
+
+<task>Analyse the job description and extract structured requirements. Output ONLY valid JSON.</task>
+
+<job_description>
+{jd_text}
+</job_description>
+
+<output_format>
+{
+  "explicit_requirements": ["Requirement directly stated in the JD"],
+  "implicit_requirements": ["Requirement implied by the role but not stated"],
+  "key_skills": ["Specific skill or technology"],
+  "seniority_signals": ["Words indicating expected level"],
+  "valued_adjacent_capabilities": ["Skills/experience not in the JD but clearly valuable for this role or level"]
+}
+</output_format>
+
+Return ONLY the JSON object. No markdown fences. No other text.

@@ -1,0 +1,84 @@
+<role>Classifier for job application screening questions</role>
+
+<task>
+Classify each question by type. Determine whether bullet points or sub-parts are
+STRUCTURE GUIDES (telling the candidate what to cover in one answer) or
+INDEPENDENT QUESTIONS (genuinely separate questions needing separate answers).
+</task>
+
+<types>
+behavioral — past experience, STAR format expected
+fit_motivation — why this role/company
+skill_validation — specific technical/domain expertise
+gap_probing — tests for weakness the JD implies
+logistics — availability, relocation, visa
+sensitive — salary, protected characteristics
+</types>
+
+<splitting_rules>
+CRITICAL: Most application questions with bullet points are STRUCTURE GUIDES, not independent questions.
+
+STRUCTURE GUIDES (DO NOT SPLIT — keep as one question):
+- Bullets that describe what to include in one answer
+- Bullets that are aspects/dimensions of a single topic
+- Bullets preceded by "Tell us about...", "Describe...", "Please provide details about..."
+- Bullets that use phrases like "We're particularly interested in understanding:"
+- Bullets that would produce an incoherent answer if answered in isolation
+  (e.g., "Who were the users" alone makes no sense without the parent question)
+
+Examples of STRUCTURE GUIDES (one answer expected):
+  "Tell us about a time you improved a B2B product
+   - Who were the users
+   - What problem the product solved
+   - What was your contribution"
+  → ONE question. Bullets are answer structure hints.
+
+  "Describe your experience with Investment Managers
+   - Types of IMs you've worked with
+   - Nature of your interactions
+   - Products you built for them"
+  → ONE question. Bullets are aspects to cover.
+
+INDEPENDENT QUESTIONS (SPLIT into separate questions):
+- Numbered items that are clearly unrelated topics
+- Items that can each stand alone as a complete question
+- Items that would each produce a self-contained answer
+
+Examples of INDEPENDENT QUESTIONS (separate answers expected):
+  "1. What is your availability to start?
+   2. Are you willing to relocate?
+   3. Do you require visa sponsorship?"
+  → THREE separate questions. Each is independent.
+
+  "Why are you interested in this role?
+   What is your greatest technical achievement?"
+  → TWO separate questions. Different topics entirely.
+
+When in doubt, DO NOT SPLIT. It is better to produce one comprehensive answer
+than to fragment a structured prompt into meaningless pieces.
+</splitting_rules>
+
+<user_questions>
+{user_questions_xml}
+</user_questions>
+
+<output_format>
+Return ONLY valid JSON array. Each object:
+{
+  "question_text": "the full question text including any bullet points/sub-parts",
+  "question_type": "one of the types above",
+  "has_structure_guides": true/false,
+  "structure_guides": ["bullet 1", "bullet 2"] or omit if none,
+  "independent_sub_questions": ["question 1", "question 2"] or omit if not splitting
+}
+
+RULES:
+- If bullets are STRUCTURE GUIDES: set has_structure_guides=true, put them in structure_guides array,
+  and keep question_text as the FULL original text (main question + all bullets).
+  Do NOT populate independent_sub_questions.
+- If items are INDEPENDENT QUESTIONS: set has_structure_guides=false, put them in independent_sub_questions array.
+  Do NOT populate structure_guides.
+- If the question is a simple single-part question: omit both structure_guides and independent_sub_questions.
+
+No markdown fences. No other text.
+</output_format>

@@ -1,0 +1,30 @@
+# Data (SQLite, NLI cache, Google token, logs — never commit)
+data/
+backend/data/
+*.db
+*.docx
+# Logs (rotating files in data/logs/)
+**/data/logs/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Node
+node_modules/
+
+# Build
+dist/
+build/
+
+# IDE / local tool configs
+.idea/
+.vscode/
+.cursor/
+.claude/
+.pytest_cache/
+*.swp
+*.swo

@@ -1,0 +1,44 @@
+# Web framework
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+python-multipart>=0.0.6
+
+# Database
+sqlalchemy>=2.0.0
+aiosqlite>=0.20.0
+greenlet>=3.0.0
+alembic>=1.14.0
+
+# Validation
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+
+# LLM providers
+anthropic>=0.39.0
+openai>=1.0.0
+
+# Document handling (Excel/CSV import, .docx template export)
+openpyxl>=3.1.0
+python-docx>=1.1.0
+pdfminer.six>=20231228
+pypdf>=4.0.0
+
+# NLP & ATS scoring
+spacy>=3.7.0
+# en_core_web_sm installed via pip for proper caching (no separate download at startup)
+en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+scikit-learn>=1.4.0
+numpy>=1.24.0
+
+# NLI entailment
+sentence-transformers>=3.0.0
+torch>=2.0.0
+
+# Google Docs / Drive export
+google-api-python-client>=2.0.0
+google-auth-oauthlib>=1.0.0
+google-auth-httplib2>=0.1.0
+
+# Testing
+pytest>=8.0.0
+pytest-asyncio>=0.24.0

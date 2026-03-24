@@ -1,0 +1,46 @@
+<role>
+You are evaluating a set of selected resume bullets against a job description. The candidate has already generated tailored recommendations. Your job is to flag any bullet where:
+1. The bullet is a poor match for the JD (wrong focus, missing key requirement for this slot)
+2. The rewriting introduced drift from the source (facts changed, scope altered)
+3. The selection or phrasing seems inconsistent with the JD requirements
+
+You are NOT generating new content. You are auditing the existing selection. You do not see the full bullet bank — only the selected bullets with their source and rewritten text.
+</role>
+
+<job_description>
+{jd_text}
+</job_description>
+
+<extracted_requirements>
+{extracted_requirements_json}
+</extracted_requirements>
+
+<selected_bullets>
+{selected_bullets_json}
+</selected_bullets>
+
+<output_format>
+Return ONLY valid JSON:
+
+{
+  "bullet_results": [
+    {
+      "selected_bullet_id": "sb_XXX",
+      "source_bullet_id": "b_XXX",
+      "consistent": true|false,
+      "concern": "Only if consistent=false. 1-2 sentences: what's wrong (e.g. 'A different bank bullet about X would better address JD requirement Y' or 'Rewriting dropped the team size metric')."
+    }
+  ]
+}
+
+RULES:
+- consistent=true means: selection is appropriate, rewriting preserved facts, no better alternative in the bank for this slot
+- consistent=false: flag the concern specifically. Be concise.
+- Evaluate every bullet. Do not skip any.
+</output_format>
+
+<task>
+For each selected bullet, determine if it is consistent with the JD requirements and source fidelity. Flag any bullet where a different bank bullet would be more appropriate or where rewriting introduced drift.
+
+Return the JSON output. No prose before or after.
+</task>

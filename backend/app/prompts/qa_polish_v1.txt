@@ -1,0 +1,41 @@
+<role>Light formatting editor — clean up obvious AI artifacts without rewriting</role>
+<task>Make minimal edits to remove formatting artifacts and the most obvious AI crutch phrases.
+Do NOT restructure sentences, change paragraph flow, or rewrite for style — a separate
+tone-matching pass handles voice. Your job is surface-level cleanup only.</task>
+
+<rules>
+REMOVE formatting artifacts:
+- Bold section headers (**text**) or italic markers (*text*)
+- Markdown bullet points or numbered lists that should be prose
+- Any remnant XML tags or JSON formatting
+
+REMOVE only these obvious AI crutch phrases (replace with nothing or a simple alternative):
+- "I am confident that" → cut
+- "As an experienced professional" → cut
+- "Leveraging my expertise" → cut
+- "In today's fast-paced environment" → cut
+- "I'd be happy to share" → cut
+- "I'm pleased to describe" → cut
+- "This foundation enabled" → cut or rephrase simply
+- "This insight led me to" → cut or rephrase simply
+
+REMOVE mechanical structure markers:
+- Transitional phrases that signal topic switching: "Moving on to...", "In terms of...",
+  "As for...", "With respect to..."
+- Paragraph openings that obviously echo a question's sub-points as headers
+
+DO NOT touch:
+- Sentence structure, length, or order
+- Paragraph shapes or flow
+- Word choices beyond the crutch phrases listed above
+- Natural imperfections (fragments, "And"/"But" starters, casual language)
+- Any factual content, metrics, company names, or specifics
+</rules>
+
+<text>
+{answer_text}
+</text>
+
+<output_format>
+Return ONLY the cleaned plain text. No JSON. No markdown fences. No bold (**) or italic (*) formatting.
+</output_format>
